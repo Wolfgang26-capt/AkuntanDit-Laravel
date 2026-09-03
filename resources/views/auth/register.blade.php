@@ -25,6 +25,16 @@
         <form action="{{ route('register') }}" method="POST" class="flex flex-col gap-5">
             @csrf
 
+            @if ($errors->any())
+                <div class="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
+                    <ul class="list-disc space-y-1 pl-5">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
             {{-- Nama Lengkap --}}
             <div class="flex flex-col gap-2">
                 <label for="name" class="text-[0.9rem] font-semibold text-[#0b1c2d]">
@@ -64,7 +74,7 @@
                     Password
                 </label>
 
-                <input type="password" id="password" name="password" placeholder="Minimal 6 karakter" minlength="6"
+                <input type="password" id="password" name="password" placeholder="Minimal 8 karakter" minlength="8"
                     autocomplete="new-password" required
                     class="w-full rounded-xl border-[1.5px] border-[#e2e8f0] px-4 py-[13px] text-[0.95rem] text-[#0b1c2d] outline-none transition-colors duration-200 placeholder:text-[#94a3b8] focus:border-[#3b82f6]">
             </div>
@@ -76,7 +86,7 @@
                 </label>
 
                 <input type="password" id="password_confirmation" name="password_confirmation" placeholder="Ulangi password"
-                    minlength="6" autocomplete="new-password" required
+                    minlength="8" autocomplete="new-password" required
                     class="w-full rounded-xl border-[1.5px] border-[#e2e8f0] px-4 py-[13px] text-[0.95rem] text-[#0b1c2d] outline-none transition-colors duration-200 placeholder:text-[#94a3b8] focus:border-[#3b82f6]">
             </div>
 
