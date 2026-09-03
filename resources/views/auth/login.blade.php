@@ -1,47 +1,150 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+@extends('layouts.auth')
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+@section('title', 'Masuk - AkuntanDit')
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+@section('content')
+
+    <div
+        class="w-full max-w-[420px] rounded-[20px] bg-white px-6 py-8 shadow-[0_25px_50px_rgba(0,0,0,0.3)] sm:px-9 sm:py-10">
+
+        {{-- Logo --}}
+        <a href="{{ route('home') }}"
+            class="mb-7 inline-block text-[1.6rem] font-bold tracking-[-0.5px] text-[#0b1c2d]">
+            Akuntan<span class="text-[#3b82f6]">Dit</span>
+        </a>
+
+        {{-- Heading --}}
+        <h1 class="mb-2 text-[1.7rem] font-bold text-[#0b1c2d]">
+            Masuk ke Akun
+        </h1>
+
+        <p class="mb-8 text-[0.95rem] leading-[1.5] text-[#64748b]">
+            Selamat datang kembali! Silakan masuk untuk melanjutkan.
+        </p>
+
+        {{-- Form --}}
+        <form action="#" method="POST" class="flex flex-col gap-5">
+            @csrf
+
+            {{-- Email --}}
+            <div class="flex flex-col gap-2">
+                <label for="email" class="text-[0.9rem] font-semibold text-[#0b1c2d]">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="nama@email.com"
+                    autocomplete="email"
+                    required
+                    class="w-full rounded-xl border-[1.5px] border-[#e2e8f0] px-4 py-[13px] text-[0.95rem] text-[#0b1c2d] outline-none transition-colors duration-200 placeholder:text-[#94a3b8] focus:border-[#3b82f6]">
+            </div>
+
+            {{-- Password --}}
+            <div class="flex flex-col gap-2">
+
+                <div class="flex items-center justify-between">
+                    <label for="password" class="text-[0.9rem] font-semibold text-[#0b1c2d]">
+                        Password
+                    </label>
+
+                    <a href="#"
+                        class="text-[0.85rem] font-medium text-[#3b82f6] hover:underline">
+                        Lupa password?
+                    </a>
+                </div>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Masukkan password"
+                    autocomplete="current-password"
+                    required
+                    class="w-full rounded-xl border-[1.5px] border-[#e2e8f0] px-4 py-[13px] text-[0.95rem] text-[#0b1c2d] outline-none transition-colors duration-200 placeholder:text-[#94a3b8] focus:border-[#3b82f6]">
+            </div>
+
+            {{-- Remember Me --}}
+            <div class="flex items-center">
+                <label
+                    class="flex cursor-pointer select-none items-center gap-[10px] text-[0.9rem] text-[#475569]">
+
+                    <input
+                        type="checkbox"
+                        name="remember"
+                        class="h-[17px] w-[17px] cursor-pointer accent-[#3b82f6]">
+
+                    <span>Ingat saya</span>
+                </label>
+            </div>
+
+            {{-- Login Button --}}
+            <button
+                type="submit"
+                class="mt-2 rounded-full bg-[#0b1c2d] px-4 py-[14px] text-[1rem] font-semibold text-white transition-all duration-200 hover:-translate-y-px hover:bg-[#1e3a5f]">
+                Masuk
+            </button>
+
+        </form>
+
+        {{-- Divider --}}
+        <div class="my-6 flex items-center text-center text-[0.85rem] text-[#94a3b8]">
+
+            <div class="flex-1 border-b border-[#e2e8f0]"></div>
+
+            <span class="px-4">
+                atau
+            </span>
+
+            <div class="flex-1 border-b border-[#e2e8f0]"></div>
+
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+        {{-- Google Login --}}
+        <button
+            type="button"
+            class="mb-2 flex w-full items-center justify-center gap-[10px] rounded-full border-[1.5px] border-[#e2e8f0] bg-white px-4 py-3 text-[0.95rem] font-semibold text-[#3c4043] transition-all duration-200 hover:-translate-y-px hover:border-[#cbd5e1] hover:bg-[#f8fafc]">
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
+            <svg
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+                <path
+                    d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"
+                    fill="#4285F4" />
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
-        </div>
+                <path
+                    d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"
+                    fill="#34A853" />
 
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
+                <path
+                    d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.348 6.175 0 7.55 0 9s.348 2.825.957 4.039l3.007-2.332z"
+                    fill="#FBBC05" />
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+                <path
+                    d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"
+                    fill="#EA4335" />
+            </svg>
+
+            Masuk dengan Google
+
+        </button>
+
+        {{-- Register --}}
+        <p class="mt-7 text-center text-[0.95rem] text-[#64748b]">
+            Belum punya akun?
+
+            <a href="{{ route('register') }}"
+                class="font-semibold text-[#3b82f6] hover:underline">
+                Daftar sekarang
+            </a>
+        </p>
+
+    </div>
+
+@endsection

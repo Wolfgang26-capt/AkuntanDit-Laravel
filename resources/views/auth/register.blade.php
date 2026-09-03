@@ -1,52 +1,102 @@
-<x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
-        @csrf
+@extends('layouts.auth')
 
-        <!-- Name -->
-        <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
-        </div>
+@section('title', 'Daftar - AkuntanDit')
 
-        <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+@section('content')
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+    <div
+        class="w-full max-w-[420px] rounded-[20px] bg-white px-6 py-8 shadow-[0_25px_50px_rgba(0,0,0,0.3)] sm:px-9 sm:py-10">
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
+        {{-- Logo --}}
+        <a href="{{ route('home') }}" class="mb-7 inline-block text-[1.6rem] font-bold tracking-[-0.5px] text-[#0b1c2d]">
+            Akuntan<span class="text-[#3b82f6]">Dit</span>
+        </a>
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+        {{-- Heading --}}
+        <h1 class="mb-2 text-[1.7rem] font-bold text-[#0b1c2d]">
+            Buat Akun Baru
+        </h1>
 
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
+        <p class="mb-8 text-[0.95rem] leading-[1.5] text-[#64748b]">
+            Daftar sekarang dan mulai belajar akuntansi dengan mudah.
+        </p>
 
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
+        {{-- Register Form --}}
+        <form action="{{ route('register') }}" method="POST" class="flex flex-col gap-5">
+            @csrf
 
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
+            {{-- Nama Lengkap --}}
+            <div class="flex flex-col gap-2">
+                <label for="name" class="text-[0.9rem] font-semibold text-[#0b1c2d]">
+                    Nama Lengkap
+                </label>
 
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
+                <input type="text" id="name" name="name" placeholder="Masukkan nama lengkap" autocomplete="name"
+                    required
+                    class="w-full rounded-xl border-[1.5px] border-[#e2e8f0] px-4 py-[13px] text-[0.95rem] text-[#0b1c2d] outline-none transition-colors duration-200 placeholder:text-[#94a3b8] focus:border-[#3b82f6]">
+            </div>
+
+            {{-- Email --}}
+            <div class="flex flex-col gap-2">
+                <label for="email" class="text-[0.9rem] font-semibold text-[#0b1c2d]">
+                    Email
+                </label>
+
+                <input type="email" id="email" name="email" placeholder="nama@email.com" autocomplete="email"
+                    required
+                    class="w-full rounded-xl border-[1.5px] border-[#e2e8f0] px-4 py-[13px] text-[0.95rem] text-[#0b1c2d] outline-none transition-colors duration-200 placeholder:text-[#94a3b8] focus:border-[#3b82f6]">
+            </div>
+
+            {{-- Nomor Handphone --}}
+            <div class="flex flex-col gap-2">
+                <label for="phone" class="text-[0.9rem] font-semibold text-[#0b1c2d]">
+                    Nomor Handphone
+                </label>
+
+                <input type="tel" id="phone" name="phone" placeholder="081234567890" inputmode="numeric"
+                    autocomplete="tel" required
+                    class="w-full rounded-xl border-[1.5px] border-[#e2e8f0] px-4 py-[13px] text-[0.95rem] text-[#0b1c2d] outline-none transition-colors duration-200 placeholder:text-[#94a3b8] focus:border-[#3b82f6]">
+            </div>
+
+            {{-- Password --}}
+            <div class="flex flex-col gap-2">
+                <label for="password" class="text-[0.9rem] font-semibold text-[#0b1c2d]">
+                    Password
+                </label>
+
+                <input type="password" id="password" name="password" placeholder="Minimal 6 karakter" minlength="6"
+                    autocomplete="new-password" required
+                    class="w-full rounded-xl border-[1.5px] border-[#e2e8f0] px-4 py-[13px] text-[0.95rem] text-[#0b1c2d] outline-none transition-colors duration-200 placeholder:text-[#94a3b8] focus:border-[#3b82f6]">
+            </div>
+
+            {{-- Konfirmasi Password --}}
+            <div class="flex flex-col gap-2">
+                <label for="password_confirmation" class="text-[0.9rem] font-semibold text-[#0b1c2d]">
+                    Konfirmasi Password
+                </label>
+
+                <input type="password" id="password_confirmation" name="password_confirmation" placeholder="Ulangi password"
+                    minlength="6" autocomplete="new-password" required
+                    class="w-full rounded-xl border-[1.5px] border-[#e2e8f0] px-4 py-[13px] text-[0.95rem] text-[#0b1c2d] outline-none transition-colors duration-200 placeholder:text-[#94a3b8] focus:border-[#3b82f6]">
+            </div>
+
+            {{-- Register Button --}}
+            <button type="submit"
+                class="mt-2 rounded-full bg-[#0b1c2d] px-4 py-[14px] text-[1rem] font-semibold text-white transition-all duration-200 hover:-translate-y-px hover:bg-[#1e3a5f]">
+                Daftar Sekarang
+            </button>
+
+        </form>
+
+        {{-- Login --}}
+        <p class="mt-7 text-center text-[0.95rem] text-[#64748b]">
+            Sudah punya akun?
+
+            <a href="{{ route('login') }}" class="font-semibold text-[#3b82f6] hover:underline">
+                Masuk di sini
             </a>
+        </p>
 
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+    </div>
+
+@endsection
