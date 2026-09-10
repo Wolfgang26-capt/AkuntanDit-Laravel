@@ -13,3 +13,13 @@
         transform: translateY(0);
     }
 }
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* Hanya sembunyikan tombol native browser */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none !important;
+}

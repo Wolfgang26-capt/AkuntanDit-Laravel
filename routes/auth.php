@@ -52,7 +52,13 @@ Route::middleware('auth')->group(function () {
 
     Route::post('confirm-password', [ConfirmablePasswordController::class, 'store']);
 
-    Route::put('password', [PasswordController::class, 'update'])->name('password.update');
+    Route::get('change-password', [PasswordController::class, 'edit'])
+        ->middleware('password.confirm')
+        ->name('password.edit');
+
+    Route::put('password', [PasswordController::class, 'update'])
+        ->middleware('password.confirm')
+        ->name('password.update');
 
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
         ->name('logout');
