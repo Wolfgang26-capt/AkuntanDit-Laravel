@@ -88,7 +88,7 @@
 
             <a href="#"
                 class="inline-block rounded-full bg-[#64748b] px-6 py-3 text-[0.95rem] font-semibold text-white no-underline transition-all duration-200 hover:-translate-y-px hover:bg-[#94a3b8]">
-                Beli Sekarang 🛒
+                Beli Sekarang
             </a>
 
         </div>
