@@ -33,6 +33,15 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/orders/{order}/checkout', [OrderController::class, 'show'])
         ->name('orders.checkout');
+
+    Route::get('/orders/{order}/payment', [OrderController::class, 'payment'])
+        ->name('orders.payment');
+    
+    Route::post('/orders/{order}/pay', [OrderController::class, 'pay'])
+        ->name('orders.pay');
+
+    Route::get('/orders/{order}/success', [OrderController::class, 'success'])
+        ->name('orders.success');
 });
 
 require __DIR__ . '/auth.php';

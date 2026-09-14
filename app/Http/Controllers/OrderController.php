@@ -43,4 +43,30 @@ class OrderController extends Controller
 
         return view('orders.checkout', compact('order'));
     }
+
+    public function payment(Order $order)
+    {
+        return view('orders.payment', compact('order'));
+    }
+
+    public function pay(Request $request, Order $order)
+    {
+        $request->validate([
+        'payment_method' => 'required|in:qris,bank_transfer,emoney',
+    ]);
+
+    $order->update([
+        'payment_method' => $request->payment_method,
+        'status' => 'paid',
+    ]);
+
+    return redirect()->route('orders.success', $order);
+    }
+
+    public function success(Order $order)
+    {
+        $order->load('items.product');
+
+    return view('orders.success', compact('order'));
+    }
 }

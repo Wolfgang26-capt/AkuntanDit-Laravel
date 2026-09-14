@@ -223,10 +223,10 @@
                     {{-- Payment Button --}}
                     <div class="mt-7">
 
-                        <button type="button"
-                            class="w-full rounded-xl bg-[#3b82f6] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-px hover:bg-[#2563eb]">
+                        <a href="{{ route('orders.payment', $order) }}"
+                            class="block w-full rounded-xl bg-[#3b82f6] px-6 py-3.5 text-center text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-px hover:bg-[#2563eb]">
                             Lanjut ke Pembayaran
-                        </button>
+                        </a>
 
                     </div>
 
