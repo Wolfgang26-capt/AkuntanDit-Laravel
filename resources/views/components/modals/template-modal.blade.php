@@ -71,10 +71,16 @@
                 </div>
 
                 {{-- Button --}}
-                <button type="button"
-                    class="w-full rounded-full border-[1.5px] border-[#3b82f6] bg-transparent px-[26px] py-[13px] text-[0.95rem] font-semibold text-[#3b82f6] transition-all duration-200 hover:-translate-y-px hover:bg-[#3b82f6] hover:text-white">
-                    Pilih Basic
-                </button>
+                <form action="{{ route('orders.store') }}" method="POST">
+                    @csrf
+
+                    <input type="hidden" name="product_id" value="4">
+
+                    <button type="submit"
+                        class="w-full rounded-full border-[1.5px] border-[#3b82f6] bg-transparent px-[26px] py-[13px] text-[0.95rem] font-semibold text-[#3b82f6] transition-all duration-200 hover:-translate-y-px hover:bg-[#3b82f6] hover:text-white">
+                        Pilih Basic
+                    </button>
+                </form>
 
             </div>
 
@@ -150,10 +156,16 @@
                 </div>
 
                 {{-- Button --}}
-                <button type="button"
-                    class="w-full rounded-full border-none bg-[#64748b] px-[26px] py-[13px] text-[0.95rem] font-semibold text-white transition-all duration-200 hover:-translate-y-px hover:bg-[#94a3b8]">
-                    Pilih Premium
-                </button>
+                <form action="{{ route('orders.store') }}" method="POST">
+                    @csrf
+
+                    <input type="hidden" name="product_id" value="5">
+
+                    <button type="submit"
+                        class="w-full rounded-full border-none bg-[#64748b] px-[26px] py-[13px] text-[0.95rem] font-semibold text-white transition-all duration-200 hover:-translate-y-px hover:bg-[#94a3b8]">
+                        Pilih Premium
+                    </button>
+                </form>
 
             </div>
 

@@ -86,10 +86,16 @@
                 </p>
             </div>
 
-            <a href="#"
-                class="inline-block rounded-full bg-[#64748b] px-6 py-3 text-[0.95rem] font-semibold text-white no-underline transition-all duration-200 hover:-translate-y-px hover:bg-[#94a3b8]">
-                Beli Sekarang
-            </a>
+            <form action="{{ route('orders.store') }}" method="POST">
+                @csrf
+
+                <input type="hidden" name="product_id" value="1">
+
+                <button type="submit"
+                    class="rounded-full bg-[#64748b] px-6 py-3 text-[0.95rem] font-semibold text-white transition-all duration-200 hover:-translate-y-px hover:bg-[#94a3b8]">
+                    Beli Sekarang
+                </button>
+            </form>
 
         </div>
 

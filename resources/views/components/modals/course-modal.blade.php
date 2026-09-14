@@ -84,10 +84,22 @@
                 </div>
 
                 {{-- Tombol --}}
-                <button type="button"
-                    class="w-full rounded-full border-[1.5px] border-[#3b82f6] bg-transparent px-[26px] py-[13px] text-[0.95rem] font-semibold text-[#3b82f6] transition-all duration-200 hover:-translate-y-px hover:bg-[#3b82f6] hover:text-white">
-                    Pilih Basic
-                </button>
+                <form action="{{ route('orders.store') }}" method="POST">
+                    @csrf
+
+                    <input type="hidden" name="product_id" value="2">
+
+                    <form action="{{ route('orders.store') }}" method="POST">
+                        @csrf
+
+                        <input type="hidden" name="product_id" value="2">
+
+                        <button type="submit"
+                            class="w-full rounded-full border-[1.5px] border-[#3b82f6] bg-transparent px-[26px] py-[13px] text-[0.95rem] font-semibold text-[#3b82f6] transition-all duration-200 hover:-translate-y-px hover:bg-[#3b82f6] hover:text-white">
+                            Pilih Basic
+                        </button>
+                    </form>
+                </form>
 
             </div>
 
@@ -158,10 +170,22 @@
                 </div>
 
                 {{-- Tombol --}}
-                <button type="button"
-                    class="w-full rounded-full border-0 bg-[#64748b] px-[26px] py-[13px] text-[0.95rem] font-semibold text-white transition-all duration-200 hover:-translate-y-px hover:bg-[#94a3b8]">
-                    Pilih Ultimate
-                </button>
+                <form action="{{ route('orders.store') }}" method="POST">
+                    @csrf
+
+                    <input type="hidden" name="product_id" value="3">
+
+                    <form action="{{ route('orders.store') }}" method="POST">
+                        @csrf
+
+                        <input type="hidden" name="product_id" value="3">
+
+                        <button type="submit"
+                            class="w-full rounded-full border-0 bg-[#64748b] px-[26px] py-[13px] text-[0.95rem] font-semibold text-white transition-all duration-200 hover:-translate-y-px hover:bg-[#94a3b8]">
+                            Pilih Ultimate
+                        </button>
+                    </form>
+                </form>
 
             </div>
 
