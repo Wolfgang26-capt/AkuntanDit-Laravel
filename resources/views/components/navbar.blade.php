@@ -7,6 +7,27 @@
             Akuntan<span class="text-[#3b82f6]">Dit</span>
         </a>
 
+        @if (session('error'))
+            <div id="flash-message"
+                class="rounded-lg bg-[#fee2e2] px-4 py-2 text-[0.85rem] font-medium text-[#b91c1c] transition-opacity duration-300">
+                {{ session('error') }}
+            </div>
+
+            <script>
+                setTimeout(() => {
+                    const message = document.getElementById('flash-message');
+
+                    if (message) {
+                        message.style.opacity = '0';
+
+                        setTimeout(() => {
+                            message.remove();
+                        }, 300);
+                    }
+                }, 3000);
+            </script>
+        @endif
+
         {{-- Actions --}}
         <div class="flex items-center gap-4">
 

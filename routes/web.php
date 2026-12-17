@@ -25,6 +25,12 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin', [AdminController::class, 'index'])
         ->name('admin.dashboard');
+
+    Route::get('/admin/users', [AdminController::class, 'users'])
+        ->name('admin.users');
+
+    Route::get('/admin/sales', [AdminController::class, 'sales'])
+        ->name('admin.sales');
 });
 
 Route::middleware('auth')->group(function () {

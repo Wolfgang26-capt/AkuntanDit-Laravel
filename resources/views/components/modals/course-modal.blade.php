@@ -84,11 +84,12 @@
                 </div>
 
                 {{-- Tombol --}}
-                <form action="{{ route('orders.store') }}" method="POST">
-                    @csrf
-
-                    <input type="hidden" name="product_id" value="2">
-
+                @if (in_array(2, $ownedProducts))
+                    <button type="button" disabled
+                        class="w-full cursor-not-allowed rounded-full bg-[#e2e8f0] px-[26px] py-[13px] text-[0.95rem] font-semibold text-[#64748b]">
+                        Sudah Dimiliki
+                    </button>
+                @else
                     <form action="{{ route('orders.store') }}" method="POST">
                         @csrf
 
@@ -99,7 +100,7 @@
                             Pilih Basic
                         </button>
                     </form>
-                </form>
+                @endif
 
             </div>
 
@@ -170,11 +171,12 @@
                 </div>
 
                 {{-- Tombol --}}
-                <form action="{{ route('orders.store') }}" method="POST">
-                    @csrf
-
-                    <input type="hidden" name="product_id" value="3">
-
+                @if (in_array(3, $ownedProducts))
+                    <button type="button" disabled
+                        class="w-full cursor-not-allowed rounded-full bg-[#e2e8f0] px-[26px] py-[13px] text-[0.95rem] font-semibold text-[#64748b]">
+                        Sudah Dimiliki
+                    </button>
+                @else
                     <form action="{{ route('orders.store') }}" method="POST">
                         @csrf
 
@@ -185,7 +187,7 @@
                             Pilih Ultimate
                         </button>
                     </form>
-                </form>
+                @endif
 
             </div>
 

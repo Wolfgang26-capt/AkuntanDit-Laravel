@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
+use App\Models\Entitlement;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -17,6 +18,12 @@ class OrderController extends Controller
         ]);
 
         $product = Product::findOrFail($request->product_id);
+
+        if (Entitlement::where('user_id', Auth::id())
+            ->where('product_id', $product->id)
+            ->exists()) {
+            return back()->with('error', 'Anda sudah memiliki produk ini.');
+        }
 
         $order = Order::create([
             'user_id' => Auth::id(),
@@ -52,15 +59,35 @@ class OrderController extends Controller
     public function pay(Request $request, Order $order)
     {
         $request->validate([
-        'payment_method' => 'required|in:qris,bank_transfer,emoney',
-    ]);
+            'payment_method' => 'required|in:qris,bank_transfer,emoney',
+        ]);
 
-    $order->update([
-        'payment_method' => $request->payment_method,
-        'status' => 'paid',
-    ]);
+        $order->update([
+            'payment_method' => $request->payment_method,
+            'status' => 'paid',
+        ]);
 
-    return redirect()->route('orders.success', $order);
+        $order->load('items.product');
+
+        foreach ($order->items as $item) {
+            $product = $item->product;
+
+            // Entitlement untuk produk utama
+            Entitlement::firstOrCreate([
+                'user_id' => $order->user_id,
+                'product_id' => $product->id,
+            ]);
+
+            // Entitlement untuk produk bonus
+            foreach ($product->includedProducts as $includedProduct) {
+                Entitlement::firstOrCreate([
+                    'user_id' => $order->user_id,
+                    'product_id' => $includedProduct->id,
+                ]);
+            }
+        }
+
+        return redirect()->route('orders.success', $order);
     }
 
     public function success(Order $order)

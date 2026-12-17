@@ -86,16 +86,23 @@
                 </p>
             </div>
 
-            <form action="{{ route('orders.store') }}" method="POST">
-                @csrf
-
-                <input type="hidden" name="product_id" value="1">
-
-                <button type="submit"
-                    class="rounded-full bg-[#64748b] px-6 py-3 text-[0.95rem] font-semibold text-white transition-all duration-200 hover:-translate-y-px hover:bg-[#94a3b8]">
-                    Beli Sekarang
+            @if (in_array(1, $ownedProducts))
+                <button type="button" disabled
+                    class="cursor-not-allowed rounded-full bg-[#e2e8f0] px-6 py-3 text-[0.95rem] font-semibold text-[#64748b]">
+                    Sudah Dimiliki
                 </button>
-            </form>
+            @else
+                <form action="{{ route('orders.store') }}" method="POST">
+                    @csrf
+
+                    <input type="hidden" name="product_id" value="1">
+
+                    <button type="submit"
+                        class="rounded-full bg-[#64748b] px-6 py-3 text-[0.95rem] font-semibold text-white transition-all duration-200 hover:-translate-y-px hover:bg-[#94a3b8]">
+                        Beli Sekarang
+                    </button>
+                </form>
+            @endif
 
         </div>
 

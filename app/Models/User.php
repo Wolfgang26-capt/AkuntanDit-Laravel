@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Entitlement;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -34,5 +35,10 @@ class User extends Authenticatable implements MustVerifyEmail
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);
+    }
+
+    public function entitlements(): HasMany
+    {
+    return $this->hasMany(Entitlement::class);
     }
 }
